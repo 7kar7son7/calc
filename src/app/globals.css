@@ -1,0 +1,245 @@
+﻿@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+
+  --animate-gradient: gradient 8s ease infinite;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes gradient {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f8f7fc;
+  --fg: #0f0d1a;
+  --muted: #5d5a72;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-solid: #ffffff;
+  --border: rgba(15, 13, 26, 0.09);
+  --input: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #07060d;
+  --fg: #f1effa;
+  --muted: #a19db8;
+  --card: rgba(22, 20, 36, 0.66);
+  --card-solid: #13111f;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: #0f0d19;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-brand-500) 30%, transparent);
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility muted {
+  color: var(--muted);
+}
+@utility border-soft {
+  border-color: var(--border);
+}
+@utility card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  @apply rounded-3xl shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_32px_-12px_rgba(76,29,149,0.12)] backdrop-blur-xl;
+}
+@utility card-solid {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  @apply rounded-2xl;
+}
+@utility text-gradient {
+  @apply animate-gradient bg-[length:200%_auto] bg-clip-text text-transparent;
+  background-image: linear-gradient(90deg, #7c3aed, #db2777, #f97316, #7c3aed);
+}
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #7c3aed 0%, #c026d3 50%, #f97316 100%);
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-gradient text-white shadow-lg shadow-brand-600/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-600/30 active:translate-y-0;
+}
+@utility btn-secondary {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  @apply btn hover:border-brand-400/60 hover:text-brand-600 dark:hover:text-brand-300;
+}
+@utility btn-ghost {
+  @apply btn hover:bg-black/5 dark:hover:bg-white/10;
+}
+@utility chip {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition hover:border-brand-400/60;
+}
+
+.bg-grid {
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+}
+
+
+/* Document sheet preview */
+.doc-sheet {
+  width: 100%;
+  max-width: 794px;
+  min-height: 1123px;
+  margin: 0 auto;
+  padding: 48px 52px;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 20px 50px -24px rgba(15, 13, 26, 0.45);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.doc-brand-row { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 8px; }
+.doc-logo { max-height: 56px; max-width: 160px; object-fit: contain; }
+.doc-header h1 { margin: 0 0 10px; font-size: 26px; letter-spacing: -0.03em; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 12px 18px; color: #4b5563; margin-bottom: 28px; font-size: 12px; }
+.doc-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+.doc-party h3 { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6d28d9; }
+.doc-party p { margin: 0 0 3px; }
+.doc-party .strong { font-weight: 700; color: #111827; }
+.doc-table { width: 100%; border-collapse: collapse; }
+.doc-table th, .doc-table td { border-bottom: 1px solid #e5e7eb; padding: 8px 6px; text-align: left; vertical-align: top; }
+.doc-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+.doc-totals { margin-top: 14px; text-align: right; font-size: 13px; display: grid; gap: 4px; justify-items: end; }
+.doc-grand { font-size: 15px; margin-top: 4px; }
+.doc-payment { margin-top: 20px; }
+.doc-payment h3, .doc-notes h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; }
+.doc-payment p { margin: 0 0 3px; }
+.doc-contract h2 { margin: 0 0 12px; font-size: 16px; }
+.doc-contract pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+.doc-notes { margin-top: 24px; }
+.doc-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+.doc-sign-line { border-top: 1px solid #111827; margin-bottom: 8px; margin-top: 36px; }
+.doc-signs p { margin: 0; font-size: 12px; color: #374151; }
+.doc-status-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #f3e8ff;
+  color: #6d28d9;
+}
+
+.doc-template-modern {
+  padding: 0;
+  overflow: hidden;
+}
+.doc-template-modern .doc-header {
+  padding: 36px 44px 20px;
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 55%, #c026d3 100%);
+  color: #fff;
+}
+.doc-template-modern .doc-status-pill { background: rgba(255,255,255,0.18); color: #fff; }
+.doc-template-modern .doc-header h1 { color: #fff; }
+.doc-template-modern .doc-meta { color: rgba(255,255,255,0.85); }
+.doc-template-modern .doc-parties,
+.doc-template-modern .doc-contract,
+.doc-template-modern .doc-notes,
+.doc-template-modern .doc-signs,
+.doc-template-modern section { padding-left: 44px; padding-right: 44px; }
+.doc-template-modern .doc-parties { padding-top: 24px; }
+.doc-template-modern .doc-party h3 { color: #7c3aed; }
+.doc-template-modern .doc-table { margin-left: 44px; margin-right: 44px; width: calc(100% - 88px); }
+.doc-template-modern .doc-totals,
+.doc-template-modern .doc-payment { margin-right: 44px; margin-left: 44px; }
+.doc-template-modern .doc-signs { padding-bottom: 40px; }
+
+.doc-template-minimal {
+  font-family: Georgia, "Times New Roman", serif;
+  box-shadow: none;
+  border: 1px solid #e5e7eb;
+}
+.doc-template-minimal .doc-header h1 {
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.doc-template-minimal .doc-party h3,
+.doc-template-minimal .doc-status-pill {
+  color: #111827;
+  background: transparent;
+  border: 1px solid #d1d5db;
+  letter-spacing: 0.14em;
+}
+.doc-template-minimal .doc-table th { border-bottom: 2px solid #111827; color: #111827; }
+.doc-template-minimal .doc-sign-line { border-top-color: #9ca3af; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .doc-preview-frame { border: 0 !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
+  .doc-sheet { box-shadow: none !important; max-width: none !important; width: 210mm !important; min-height: 297mm !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
