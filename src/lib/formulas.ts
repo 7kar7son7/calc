@@ -161,3 +161,38 @@ export function fxConvert(amount: number, from: string, to: string, rates: Recor
   if (!a || !b) return 0;
   return (amount / a) * b;
 }
+
+/** Simple lease / car finance estimate: payment on (price - down - residual). */
+export function leasePayment(price: number, down: number, residual: number, annualRatePct: number, months: number) {
+  const financed = Math.max(0, price - down - residual);
+  const payment = pmt(financed, annualRatePct, months);
+  const total = payment * months + down + residual;
+  return { financed, payment, total, interest: Math.max(0, payment * months - financed) };
+}
+
+/** Employer total cost from gross pay + employer contribution %. */
+export function employerCost(gross: number, employerPct: number) {
+  const contrib = gross * (employerPct / 100);
+  const total = gross + contrib;
+  return { contrib, total, annual: total * 12 };
+}
+
+/** Break-even units from fixed costs and contribution margin. */
+export function breakEven(fixed: number, price: number, variable: number) {
+  const margin = price - variable;
+  if (margin <= 0) return { units: 0, revenue: 0, margin: 0 };
+  const units = fixed / margin;
+  return { units, revenue: units * price, margin };
+}
+
+/** Monthly deposit needed to reach a savings goal. */
+export function savingsMonthly(goal: number, current: number, months: number, annualRatePct: number) {
+  const n = Math.max(1, Math.floor(months));
+  const r = annualRatePct / 100 / 12;
+  const grown = current * Math.pow(1 + r, n);
+  const need = goal - grown;
+  if (need <= 0) return { monthly: 0, total: 0, grown };
+  if (r === 0) return { monthly: need / n, total: need, grown };
+  const monthly = (need * r) / (Math.pow(1 + r, n) - 1);
+  return { monthly, total: monthly * n, grown };
+}

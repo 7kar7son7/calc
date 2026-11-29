@@ -7,7 +7,7 @@ import { CalcWorkspace } from "@/components/calc/CalcWorkspace";
 import { CrossPromo } from "@/components/site/CrossPromo";
 import { Faq } from "@/components/site/Faq";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ALL_CALCS, CALC_KEYWORDS, RELATED_CALCS, isCalcId } from "@/config/calcs";
+import { ALL_CALCS, CALC_CROSS, CALC_KEYWORDS, RELATED_CALCS, isCalcId } from "@/config/calcs";
 import { getUi } from "@/i18n";
 import { isLocale, locales } from "@/i18n/locales";
 import { breadcrumbLd, faqLd, howToLd, pageMetadata, speakableLd, webApplicationLd } from "@/lib/seo";
@@ -84,6 +84,16 @@ export default async function CalcPage({ params }: { params: Promise<{ lang: str
         <AdSlot placement="top" label={t.ads.label} className="mb-8 print:hidden" />
         <CalcWorkspace id={calc} labels={t.builder} />
         <AdSlot placement="midContent" label={t.ads.label} className="my-12 print:hidden" />
+
+        {CALC_CROSS[calc] ? (
+          <aside className="mb-12 rounded-2xl border border-brand-500/20 bg-brand-500/5 px-5 py-4 text-sm print:hidden">
+            <p className="font-semibold">{lang === "pl" ? CALC_CROSS[calc]!.pl : CALC_CROSS[calc]!.en}</p>
+            <a href={CALC_CROSS[calc]!.href} className="mt-2 inline-flex items-center gap-1 font-bold text-brand-600 dark:text-brand-300" target="_blank" rel="noopener noreferrer">
+              {CALC_CROSS[calc]!.app === "docs" ? "Docs" : CALC_CROSS[calc]!.app === "cv" ? "CV" : "Tools"}
+              <ArrowRight className="size-3.5" />
+            </a>
+          </aside>
+        ) : null}
 
         <section className="mb-16">
           <h2 className="mb-4 text-xl font-black tracking-tight">{t.home.catsTitle}</h2>

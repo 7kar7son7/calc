@@ -29,7 +29,8 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
     const parts = pathname.split("/").filter(Boolean);
     if (parts[0] && (locales as readonly string[]).includes(parts[0])) parts[0] = l;
     else parts.unshift(l);
-    return "/" + parts.join("/") + "/";
+    const q = typeof window !== "undefined" ? window.location.search : "";
+    return "/" + parts.join("/") + "/" + q;
   }
 
   return (

@@ -79,6 +79,20 @@ export type CalcCopy = {
   amount: string;
   input: string;
   fxNote: string;
+  down: string;
+  residual: string;
+  financed: string;
+  employerRate: string;
+  employerCost: string;
+  fixed: string;
+  unitPrice: string;
+  variable: string;
+  units: string;
+  margin: string;
+  revenue: string;
+  goal: string;
+  current: string;
+  monthlySave: string;
 };
 
 export type Dict = {
@@ -110,6 +124,12 @@ export type Dict = {
     estimateNote: string;
     open: string;
     recent: string;
+    share: string;
+    shared: string;
+    compare: string;
+    scenarioA: string;
+    scenarioB: string;
+    diff: string;
     bmiCat: { under: string; normal: string; over: string; obese: string };
     calcs: Record<CalcId, CalcCopy>;
   };
@@ -194,6 +214,20 @@ const baseCalc: Omit<CalcCopy, "title" | "blurb"> = {
   amount: "Amount",
   input: "Value",
   fxNote: "Live USD rates from Frankfurter when available. Fallback rates are estimates.",
+  down: "Down payment",
+  residual: "Residual / balloon",
+  financed: "Financed amount",
+  employerRate: "Employer contrib. %",
+  employerCost: "Employer cost",
+  fixed: "Fixed costs",
+  unitPrice: "Price / unit",
+  variable: "Variable cost / unit",
+  units: "Break-even units",
+  margin: "Margin / unit",
+  revenue: "Break-even revenue",
+  goal: "Savings goal",
+  current: "Current savings",
+  monthlySave: "Monthly deposit needed",
 };
 
 function c(title: string, blurb: string, extra: Partial<CalcCopy> = {}): CalcCopy {
@@ -203,12 +237,12 @@ function c(title: string, blurb: string, extra: Partial<CalcCopy> = {}): CalcCop
 export const en: Dict = {
   meta: {
     siteName: "DevStudioIT",
-    tagline: "Free online calculators: loan, VAT, salary, BMI, fuel, currency. No signup.",
-    homeTitle: "Free Online Calculators: Loan, VAT, Salary, BMI, Fuel",
+    tagline: "Free online calculators: loan, leasing, salary, savings, BMI, fuel. No signup.",
+    homeTitle: "Free Online Calculators: Loan, Leasing, Salary, Savings, BMI",
     homeDescription:
-      "Free online calculators for mortgage/loan payments, VAT, net salary estimates, percentages, compound interest, BMI, calories, fuel cost and currency. Instant results in your browser. No account.",
+      "Free online calculators for mortgage/loan payments, car leasing, VAT, net salary, employer cost, savings goals, break-even, BMI, fuel and currency. Compare scenarios and share links. No account.",
     keywords:
-      "free loan calculator, mortgage payment calculator, VAT calculator, salary calculator net, percent calculator, compound interest, BMI calculator, fuel cost calculator, tip calculator, currency converter, ROI calculator",
+      "free loan calculator, leasing calculator, mortgage payment, VAT calculator, salary calculator net, employer cost, savings goal calculator, break even calculator, BMI calculator, fuel cost, currency converter",
   },
   nav: {
     builder: "Calculators",
@@ -219,38 +253,38 @@ export const en: Dict = {
     network: "More DevStudioIT apps",
   },
   home: {
-    badge: "16 free calculators · Instant · Private",
+    badge: "20 free calculators · Compare · Share",
     titleA: "Free calculators.",
     titleB: "Fast, clear, online.",
-    subtitle: "Loan, VAT, salary, BMI, fuel, currency and more. Results update as you type. Nothing is uploaded.",
+    subtitle: "Loan, leasing, salary, savings, BMI, fuel and more. Live results, scenario compare and shareable links. Nothing is uploaded.",
     answer:
-      "DevStudioIT Calc is a free online calculator hub for loan payments, VAT, salary estimates, percentages, compound interest, discounts, tips, hourly rate, ROI, BMI, calories, fuel cost, age, bill split, unit conversion and currency.",
+      "DevStudioIT Calc is a free online calculator hub for loan payments, car leasing, VAT, salary estimates, employer cost, savings goals, break-even, percentages, compound interest, ROI, BMI, calories, fuel cost, age, bill split, units and currency. Compare two scenarios and share a URL with your numbers.",
     catsTitle: "Choose a calculator",
     cats: { money: "Money", work: "Work & business", health: "Health", everyday: "Everyday" },
     whyTitle: "Why these calculators",
     why: [
-      { t: "Built for search intents", d: "Loan payment, VAT from net/gross, BMI, fuel trip cost and more in one place." },
-      { t: "Live results", d: "The answer panel updates while you type. Copy the result in one click." },
-      { t: "Private", d: "No account. Loan and salary numbers stay in your browser." },
-      { t: "Sticky result card", d: "On desktop the result stays visible while you scroll inputs." },
+      { t: "Built for search intents", d: "Loan, leasing, savings goal, employer cost, break-even and BMI in one place." },
+      { t: "Compare scenarios", d: "Side-by-side A/B for loan, leasing, salary, employer cost and savings." },
+      { t: "Shareable links", d: "Copy a URL with your inputs so someone else sees the same numbers." },
+      { t: "Private", d: "No account. Values stay in the browser (currency may fetch public rates)." },
     ],
     faqTitle: "Frequently asked questions",
     faq: [
       {
         q: "Are these calculators free?",
-        a: "Yes. All 16 calculators are free, with no signup and no usage limit. The site is funded by advertising.",
+        a: "Yes. All 20 calculators are free, with no signup and no usage limit. The site is funded by advertising.",
       },
       {
-        q: "Is the loan calculator a mortgage calculator?",
-        a: "Yes. Enter amount, annual interest rate and term in months to get monthly payment, total interest and the first year of the schedule.",
+        q: "Can I compare two loan or salary scenarios?",
+        a: "Yes. On loan, leasing, salary, employer cost and savings pages, turn on Compare to see scenario A and B side by side.",
       },
       {
-        q: "Is the salary calculator exact for my country?",
-        a: "No. It is a transparent estimate from gross, tax % and social %. Use it for planning, not as payroll software.",
+        q: "Can I share my calculation?",
+        a: "Yes. Use Share link. The URL keeps your inputs so the other person opens the same scenario.",
       },
       {
-        q: "Do you store my numbers?",
-        a: "No server storage. Values live in the page. Currency may fetch public exchange rates in the browser.",
+        q: "Is the salary or employer calculator exact for my country?",
+        a: "No. They are transparent estimates from percentages you enter. Use them for planning, not as payroll software.",
       },
     ],
     ctaTitle: "Need invoices or CV too?",
@@ -258,9 +292,9 @@ export const en: Dict = {
     ctaButton: "Open DevStudioIT Tools",
     stepsTitle: "How it works",
     steps: [
-      { t: "Pick a calculator", d: "Loan, VAT, salary, BMI, fuel or another tool." },
-      { t: "Enter numbers", d: "Results update instantly on the right." },
-      { t: "Copy or compare", d: "Copy the main result or tweak inputs to compare scenarios." },
+      { t: "Pick a calculator", d: "Loan, leasing, salary, savings, BMI or another tool." },
+      { t: "Enter numbers", d: "Results update instantly. Optionally compare A vs B." },
+      { t: "Copy or share", d: "Copy the result or share a link with your inputs." },
     ],
   },
   builder: {
@@ -271,17 +305,27 @@ export const en: Dict = {
     estimateNote: "Estimate only. Tax rules differ by country and contract type.",
     open: "Open",
     recent: "Recently copied",
+    share: "Share link",
+    shared: "Link copied",
+    compare: "Compare scenarios",
+    scenarioA: "Scenario A",
+    scenarioB: "Scenario B",
+    diff: "Difference",
     bmiCat: { under: "Underweight", normal: "Normal", over: "Overweight", obese: "Obesity" },
     calcs: {
       loan: c("Loan / mortgage calculator", "Monthly payment, total cost and interest from amount, rate and term."),
+      leasing: c("Leasing / car payment calculator", "Estimate monthly lease payment from price, down payment, residual, rate and term."),
       vat: c("VAT calculator", "Add or extract VAT. Switch net to gross or gross to net."),
       percent: c("Percent calculator", "What percent is X of Y, and percent change from A to B."),
       compound: c("Compound interest", "Future value of savings with annual rate and compounding frequency."),
+      savings: c("Savings goal calculator", "How much to save monthly to reach a goal in a set time."),
       discount: c("Discount calculator", "Final price and amount saved from a percent off."),
       tip: c("Tip calculator", "Tip amount and split per person."),
       salary: c("Salary calculator (estimate)", "Gross to net using tax % and social %. Not official payroll."),
+      employer: c("Employer cost calculator", "Total cost of an employee from gross and employer contribution %."),
       hourly: c("Hourly rate calculator", "Turn annual salary into an hourly rate."),
       roi: c("ROI calculator", "Return on investment from cost and return."),
+      breakeven: c("Break-even calculator", "Units and revenue needed to cover fixed costs."),
       bmi: c("BMI calculator", "Body mass index from weight and height."),
       calories: c("Calorie calculator", "BMR and TDEE from Mifflin-St Jeor."),
       fuel: c("Fuel cost calculator", "Trip cost from distance, L/100 km and price."),
